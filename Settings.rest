@@ -1,4 +1,4 @@
-Inside the REPL (Read-Eval-Print-Loop) there are a number of variables in the ``Settings`` context that you changes how the REPL works. 
+Inside the REPL (Read-Eval-Print-Loop) there are a number of variables in the ``Settings`` context that can read that describe facets the REPL. And these variables change be changed to alter the behavior too. 
 
 You can get a list of these by showing them using the ``Names[]`` function:
 
