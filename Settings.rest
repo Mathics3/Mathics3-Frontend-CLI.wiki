@@ -26,4 +26,9 @@ Setting this to True will show the parsed FullForm _input_. Note this is _input_
 From the command line you can set this using option ``--full-form``. The default is False, or no full-form parsed input. 
 
 
+Settings`PygmentsStylesAvailable
+--------------------------------
+
+Gives a list of all the Pygments styles that can be set.
+
 
