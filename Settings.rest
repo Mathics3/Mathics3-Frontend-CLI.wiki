@@ -5,7 +5,7 @@ You can get a list of these by showing them using the ``Names[]`` function:
 ::
 
      In[1]= Names["Settings`.*"]
-     Out[1]= {$PygmentsStyle, $ShowFullFormInput}
+     Out[1]= {$PygmentsStyle, $ShowFullFormInput, PygmentsStylesAvailable}
 
 
 Some are described below
