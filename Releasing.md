@@ -54,7 +54,7 @@ Todo: turn this into a script in `admin-tools`
     $ pushd /tmp/gittest
 	$ pip install -e git://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
 	$ mathicsscript -e "1+2"
-	$ mathicsserver
+	$ mathicsscript
 	$ pip uninstall mathicsscript
 	$ popd
 
