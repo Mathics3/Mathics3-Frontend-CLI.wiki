@@ -4,7 +4,7 @@
 
 # Change version in mathics/version.py
 
-Update `__version__` in `mathicsscript/version.py`.
+Update `__version__` in `mathics_omnibus/version.py`.
 
 
     $ source mathicsscript/version.py # to set in POSIX shell
@@ -23,8 +23,6 @@ Update `NEWS.md` from `ChangeLog`.
     $ git commit --amend .
     $ git push   # get CI testing going early
 
-http://rst.ninjs.org/ can be used for checking the RsT.
-
 # Check package from github
 
 Todo: turn this into a script in `admin-tools`
@@ -32,14 +30,14 @@ Todo: turn this into a script in `admin-tools`
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.7.9
 	$ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript
-	$ mathicsscript --version # see that new version appears
-	$ mathicsscript -e "1+2"
+	$ mathicsscript --version
+	$ mathicsscript -c "1+2"
 	$ pip uninstall mathicsscript
 	$ popd
 
 # Make packages and check
 
-    $ (cd ./admin-tools && bash ./make-dist.sh)
+    $ ./admin-tools/make-dist.sh
 	$ twine check dist/mathicsscript-$__version__*
 
 # Release on Github
@@ -53,8 +51,8 @@ Todo: turn this into a script in `admin-tools`
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
 	$ pip install -e git://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
-	$ mathicsscript -e "1+2"
-	$ mathicsscript
+	$ mathicsscript --version
+	$ mathicsscript -c '1+2'
 	$ pip uninstall mathicsscript
 	$ popd
 
@@ -65,13 +63,13 @@ Upload it to PyPI with twine
 $ twine upload dist/mathicsscript-${__version__}*
 ```
 
-Move uploaded versiosn to `dist/uploaded`.
+Move uploaded versions to `dist/uploaded`.
 
 # Post-Release
 
+* Update `__version__` to `NEXT_VERSION.dev0`
 * Update docker setup
 * Announce release on Google-Groups pages
   * https://groups.google.com/forum/#!forum/mathics-devel,
   * https://groups.google.com/forum/#!forum/mathics-users, and
   * https://groups.google.com/g/sage-develsage-users
-* Update `__version__` to `NEXT_VERSION.dev0`
