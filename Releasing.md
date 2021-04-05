@@ -27,18 +27,19 @@ Update `NEWS.md` from `ChangeLog`.
 
 Todo: turn this into a script in `admin-tools`
 
-	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.7.9
-	$ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript
-	$ mathicsscript --version
-	$ mathicsscript -c "1+2"
-	$ pip uninstall mathicsscript
-	$ popd
+    $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+    $ pyenv local 3.7.9
+    $ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript
+    $ mathicsscript --version
+    $ mathicsscript -c "1+2"
+    $ pip uninstall mathicsscript
+    $ popd
 
 # Make packages and check
 
+    $ ./admin-tools/check-versions.sh
     $ ./admin-tools/make-dist.sh
-	$ twine check dist/mathicsscript-$__version__*
+    $ twine check dist/mathicsscript-$__version__*
 
 # Release on Github
 
@@ -48,13 +49,13 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 
 Todo: turn this into a script in `admin-tools`
 
-	$ git pull # to pull down new tag
+    $ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pip install -e git://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
-	$ mathicsscript --version
-	$ mathicsscript -c '1+2'
-	$ pip uninstall mathicsscript
-	$ popd
+    $ pip install -e git://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
+    $ mathicsscript --version
+    $ mathicsscript -c '1+2'
+    $ pip uninstall mathicsscript
+    $ popd
 
 # Upload the release to PyPI
 
