@@ -4,7 +4,7 @@
 
 # Change version in mathics/version.py
 
-Update `__version__` in `mathics_omnibus/version.py`.
+Update `__version__` in `mathicsscript/version.py`.
 
 
     $ source mathicsscript/version.py # to set in POSIX shell
