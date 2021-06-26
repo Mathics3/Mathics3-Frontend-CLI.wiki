@@ -32,6 +32,8 @@ Todo: turn this into a script in `admin-tools`
     $ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c "1+2"
+    $ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript[full]
+    # Try out graphics Plot[Sin[x], {x, 0, 2 Pi}]
     $ pip uninstall mathicsscript
     $ popd
 
