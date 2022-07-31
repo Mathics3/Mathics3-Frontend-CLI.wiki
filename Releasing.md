@@ -28,11 +28,11 @@ Update `NEWS.md` from `ChangeLog`.
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.7.9
-    $ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript
+    $ pyenv local pyston-2.3.3
+    $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c "1+2"
-    $ pip install -e git://github.com/mathics3/mathicsscript.git#egg=mathicsscript[full]
+    $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript[full]
     # Try out: Plot[Sin[x], {x, 0, 2 Pi}]
     # Try out: Graphics3d[Sphere[]]
     $ pip uninstall mathicsscript
