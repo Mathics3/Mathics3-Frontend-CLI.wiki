@@ -1,3 +1,17 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Change version in mathics/version.py](#change-version-in-mathicsversionpy)
+- [Make release branch:](#make-release-branch)
+- [Update Changes](#update-changes)
+- [Check package from github](#check-package-from-github)
+- [Make packages and check](#make-packages-and-check)
+- [Release on Github](#release-on-github)
+- [Upload the release to PyPI](#upload-the-release-to-pypi)
+- [Post-Release](#post-release)
+
+<!-- markdown-toc end -->
 # Get latest sources:
 
     $ git pull
@@ -9,6 +23,11 @@ Update `__version__` in `mathicsscript/version.py`.
 
     $ source mathicsscript/version.py # to set in POSIX shell
     $ echo $__version__
+
+
+# Make release branch:
+
+    $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
 
@@ -28,7 +47,7 @@ Update `NEWS.md` from `ChangeLog`.
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.10.4
+    $ pyenv local 3.10.9
     $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c "1+2"
@@ -54,7 +73,7 @@ Todo: turn this into a script in `admin-tools`
 
     $ git pull # to pull down new tag
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
+    $ pip install -e git+https://github.com/mathics3/mathicsscript.git@${__version__}#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c '1+2'
     $ pip uninstall mathicsscript
