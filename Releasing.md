@@ -34,6 +34,18 @@ Update `__version__` in `mathicsscript/version.py`.
 # Update Changes
 
     $ make ChangeLog
+    $ codespell ChangeLog
+
+If ChangeLog has spelling typos, make the corrections and:
+
+    $ cp ChangeLog ChangeLog-spell-corrected
+    $ mv ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
 
 Update `NEWS.md` from `ChangeLog`.
 
