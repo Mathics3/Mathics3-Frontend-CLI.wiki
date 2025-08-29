@@ -34,7 +34,7 @@ Update `__version__` in `mathicsscript/version.py`.
 # Update Changes
 
     $ make ChangeLog
-    $ codespell ChangeLog
+    $ head -n 89 ChangeLog | codespell -  # adjust 89 as appropriate
 
 If ChangeLog has spelling typos, make the corrections and:
 
@@ -47,12 +47,15 @@ If the diff looks like it captures the corrections:
     $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
 
 
-Update `NEWS.md` from `ChangeLog`.
+Update `CHANGES.rst` from `ChangeLog`.
 
 
     $ make check
     $ git commit --amend .
     $ git push   # get CI testing going early
+
+**START HERE...**
+Go over version numbers in screenshots and examples in README.rst
 
 # Check package from github
 
@@ -63,9 +66,14 @@ Todo: turn this into a script in `admin-tools`
     $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c "1+2"
-    $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript[full]
-    # Try out: Plot[Sin[x], {x, 0, 2 Pi}]
-    # Try out: Graphics3D[Sphere[]]
+    # Try out:
+
+```mathematica
+Plot[Sin[x], {x, 0, 2 Pi}]
+Graphics3D[Sphere[]]
+TeXForm[Integral[F[x], {x, 0, Infinity}]]
+```
+
     $ pip uninstall mathicsscript
     $ popd
 
@@ -74,6 +82,14 @@ Todo: turn this into a script in `admin-tools`
     $ ./admin-tools/check-versions.sh
     $ ./admin-tools/make-dist.sh
     $ twine check dist/mathicsscript-$__version__*
+    $ tar -tf dist/mathicsscript-$__version__tar.gz
+
+Try out the tar or the wheel in a separate Python version
+
+    $ cd dist
+    $ pyenv local *not_currenv_python*
+	$ pip install dist/mathicsscript-$__version__tar.gz
+	$ cd ..
 
 # Release on Github
 
