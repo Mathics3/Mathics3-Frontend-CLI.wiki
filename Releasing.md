@@ -59,7 +59,7 @@ Update `NEWS.md` from `ChangeLog`.
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.10.9
+    $ pyenv local 3.15.5
     $ pip install -e git+https://github.com/mathics3/mathicsscript.git#egg=mathicsscript
     $ mathicsscript --version
     $ mathicsscript -c "1+2"
